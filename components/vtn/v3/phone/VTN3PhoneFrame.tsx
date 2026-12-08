@@ -7,6 +7,7 @@ import { Poppins } from "next/font/google"
 import { vtn3Palette, type VTN3Palette } from "@/lib/vtn-v3-theme"
 import type { VTN3AppStore, VTN3DockTab } from "@/hooks/vtn-v3/use-vtn3-app-store"
 import { VTN3HomeScreen } from "@/components/vtn/v3/phone/screens/VTN3HomeScreen"
+import { VTN3MyNotesScreen } from "@/components/vtn/v3/phone/screens/VTN3MyNotesScreen"
 import { VTN3PlaceholderScreen } from "@/components/vtn/v3/phone/screens/VTN3PlaceholderScreen"
 
 const poppins = Poppins({
@@ -68,7 +69,9 @@ export function VTN3PhoneFrame({ store }: { store: VTN3AppStore }) {
                     <ScreenBody palette={palette} store={store} screen={screen} />
                   </motion.div>
                 </AnimatePresence>
-                <Dock palette={palette} store={store} />
+                {!(store.isNotesSearchActive && store.tab === "notes" && !store.topScreen) && (
+                  <Dock palette={palette} store={store} />
+                )}
                 <div
                   className="pointer-events-none absolute bottom-1.5 left-1/2 z-30 h-1 w-28 -translate-x-1/2 rounded-full"
                   style={{ background: palette.primaryText, opacity: 0.85 }}
@@ -92,7 +95,8 @@ function ScreenBody({
   screen: string
 }) {
   if (screen === "home") return <VTN3HomeScreen palette={palette} store={store} />
-  if (screen === "notes" || screen === "journal" || screen === "novels" || screen === "settings" || screen === "profile" || screen === "editor" || screen === "sharePreview") {
+  if (screen === "notes") return <VTN3MyNotesScreen palette={palette} store={store} />
+  if (screen === "journal" || screen === "novels" || screen === "settings" || screen === "profile" || screen === "editor" || screen === "sharePreview") {
     return <VTN3PlaceholderScreen palette={palette} store={store} screen={screen} />
   }
   return <VTN3HomeScreen palette={palette} store={store} />

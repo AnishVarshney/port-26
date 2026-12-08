@@ -13,7 +13,7 @@ const STEPS = [
     id: "notes",
     index: "02",
     title: "Notes & Custom Keyboard",
-    note: "My Notes will filter live from the same note records. The custom keyboard, pin, rename, and delete land on this screen in the next pass.",
+    note: "My Notes reads the same records as Home. Sort and search run in memory, then the list diffs by note id.",
   },
   {
     id: "share",
@@ -58,13 +58,41 @@ export function LiveFlowInspector({ store }: { store: VTN3AppStore }) {
                 <span className={`font-mono text-[11px] ${on ? "text-[#FF2D55]" : "text-white/30"}`}>{step.index}</span>
                 <span className={`text-sm ${on ? "text-white" : "text-white/55"}`}>{step.title}</span>
               </div>
-              {on && <p className="mt-2 pl-8 text-sm leading-relaxed text-white/60">{step.note}</p>}
+              {on && <p className="mt-2 pl-8 text-sm leading-relaxed text-white/60">{step.id === "notes" ? notesReadout(store) : step.note}</p>}
             </li>
           )
         })}
       </ol>
     </aside>
   )
+}
+
+function notesReadout(store: VTN3AppStore) {
+  const parts = [
+    "The keyboard is a fixed 216pt QWERTY block — 3–5pt inset, 6pt gaps, 5pt key radius — so the list never resizes while search is open.",
+  ]
+  if (store.isNotesSearchActive) {
+    parts.push(
+      store.notesSearchQuery
+        ? `Search is filtering “${store.notesSearchQuery}” in memory, then the cards diff by id.`
+        : "Search is open with an empty buffer, so the ghost cards stay until the first character.",
+    )
+  }
+  if (store.isSortOpen || store.sortBy !== "dateEdited" || store.sortOrder !== "desc") {
+    parts.push(
+      `Sort is ${store.sortBy === "dateEdited" ? "date edited" : "name"}, ${store.sortOrder === "asc" ? "ascending" : "descending"} — filter first, then an O(n log n) compare.`,
+    )
+  }
+  if (store.notesSegment === "collections" && !store.selectedCollectionId) {
+    parts.push("Collections are folders over the same notes. Counts are derived, not stored.")
+  }
+  if (store.selectedCollection) {
+    parts.push(`Drilled into ${store.selectedCollection.name}. Back returns to the folder list without a new route.`)
+  }
+  if (store.menuNoteId) {
+    parts.push("The context menu is local chrome on the card. Pin, rename, and delete write the shared note record, so Home’s Pinned list updates with it.")
+  }
+  return parts.join(" ")
 }
 
 function stepFor(store: VTN3AppStore) {
