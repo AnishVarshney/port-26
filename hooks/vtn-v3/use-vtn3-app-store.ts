@@ -2,6 +2,7 @@
 
 import { useCallback, useMemo, useState } from "react"
 import type { VTN3ThemeMode } from "@/lib/vtn-v3-theme"
+import { formatDateKey, useVTN3Journal } from "@/hooks/vtn-v3/use-vtn3-journal"
 
 export type VTN3DockTab = "home" | "notes" | "journal" | "novels"
 export type VTN3SubScreen = "settings" | "profile" | "editor" | "sharePreview"
@@ -76,7 +77,7 @@ const SEED_NOTES: VTN3Note[] = [
     title: "Voice memo, unedited",
     preview: "Talked through the share sheet: public link versus a private email.",
     updatedAt: "2026-12-05T21:10:00.000Z",
-    dateKey: "2026-12-05",
+    dateKey: "2026-12-10",
     isPinned: false,
     collectionId: "journal",
   },
@@ -85,7 +86,7 @@ const SEED_NOTES: VTN3Note[] = [
     title: "Before the review",
     preview: "Pin the release notes. Leave the draft list unpinned.",
     updatedAt: "2026-12-04T08:45:00.000Z",
-    dateKey: "2026-12-04",
+    dateKey: "2026-12-08",
     isPinned: true,
     collectionId: "todo",
   },
@@ -163,6 +164,7 @@ export function useVTN3AppStore() {
   const [keyboardMode, setKeyboardMode] = useState<VTN3KeyboardMode>("letters")
   const [keyboardGlyphs, setKeyboardGlyphs] = useState<VTN3KeyboardGlyphs>("numbers")
   const [activeShareNoteId, setActiveShareNoteId] = useState<string | null>(null)
+  const journal = useVTN3Journal(notes)
 
   const recentNotes = useMemo(() => sortByUpdated(notes), [notes])
   const pinnedNotes = useMemo(() => recentNotes.filter((note) => note.isPinned), [recentNotes])
@@ -334,7 +336,8 @@ export function useVTN3AppStore() {
   const createQuickNote = useCallback(() => {
     const now = new Date()
     const id = `note-${now.getTime()}`
-    const dateKey = now.toISOString().slice(0, 10)
+    const onJournal = tab === "journal" && stack.length === 0
+    const dateKey = onJournal ? journal.selectedDate : formatDateKey(now)
     const note: VTN3Note = {
       id,
       title: "Untitled note",
@@ -349,7 +352,7 @@ export function useVTN3AppStore() {
     setActiveHomeSegment("recent")
     setDirection(1)
     setStack((current) => [...current, "editor"])
-  }, [])
+  }, [tab, stack.length, journal.selectedDate])
 
   return {
     tab,
@@ -409,6 +412,7 @@ export function useVTN3AppStore() {
     navigateTab,
     pushScreen,
     popScreen,
+    ...journal,
   }
 }
 

@@ -7,6 +7,7 @@ import { Poppins } from "next/font/google"
 import { vtn3Palette, type VTN3Palette } from "@/lib/vtn-v3-theme"
 import type { VTN3AppStore, VTN3DockTab } from "@/hooks/vtn-v3/use-vtn3-app-store"
 import { VTN3HomeScreen } from "@/components/vtn/v3/phone/screens/VTN3HomeScreen"
+import { VTN3JournalScreen } from "@/components/vtn/v3/phone/screens/VTN3JournalScreen"
 import { VTN3MyNotesScreen } from "@/components/vtn/v3/phone/screens/VTN3MyNotesScreen"
 import { VTN3PlaceholderScreen } from "@/components/vtn/v3/phone/screens/VTN3PlaceholderScreen"
 
@@ -96,7 +97,8 @@ function ScreenBody({
 }) {
   if (screen === "home") return <VTN3HomeScreen palette={palette} store={store} />
   if (screen === "notes") return <VTN3MyNotesScreen palette={palette} store={store} />
-  if (screen === "journal" || screen === "novels" || screen === "settings" || screen === "profile" || screen === "editor" || screen === "sharePreview") {
+  if (screen === "journal") return <VTN3JournalScreen palette={palette} store={store} />
+  if (screen === "novels" || screen === "settings" || screen === "profile" || screen === "editor" || screen === "sharePreview") {
     return <VTN3PlaceholderScreen palette={palette} store={store} screen={screen} />
   }
   return <VTN3HomeScreen palette={palette} store={store} />

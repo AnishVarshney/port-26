@@ -58,7 +58,11 @@ export function LiveFlowInspector({ store }: { store: VTN3AppStore }) {
                 <span className={`font-mono text-[11px] ${on ? "text-[#FF2D55]" : "text-white/30"}`}>{step.index}</span>
                 <span className={`text-sm ${on ? "text-white" : "text-white/55"}`}>{step.title}</span>
               </div>
-              {on && <p className="mt-2 pl-8 text-sm leading-relaxed text-white/60">{step.id === "notes" ? notesReadout(store) : step.note}</p>}
+              {on && (
+                <p className="mt-2 pl-8 text-sm leading-relaxed text-white/60">
+                  {step.id === "notes" ? notesReadout(store) : step.id === "journal" ? journalReadout(store) : step.note}
+                </p>
+              )}
             </li>
           )
         })}
@@ -93,6 +97,17 @@ function notesReadout(store: VTN3AppStore) {
     parts.push("The context menu is local chrome on the card. Pin, rename, and delete write the shared note record, so Home’s Pinned list updates with it.")
   }
   return parts.join(" ")
+}
+
+function journalReadout(store: VTN3AppStore) {
+  const count = store.notesForSelectedDate.length
+  return [
+    "Daily Journal indexes every note by dateKey in notesByDateMap, an O(1) dictionary, so week and month scrubbing never reparses dates.",
+    "Home, My Notes, and this calendar share one note list. Creating a note on this tab stamps the selected day, and deleting one clears the crimson dot when that day is empty.",
+    store.isMonthExpanded
+      ? `The month grid is open on ${store.monthLabel}. Closing it returns to the Monday–Sunday week strip around ${store.selectedDate} without a new route.`
+      : `The week strip is showing ${store.selectedDate}, with ${count === 0 ? "the empty date state" : `${count} note${count === 1 ? "" : "s"} on this day`}.`,
+  ].join(" ")
 }
 
 function stepFor(store: VTN3AppStore) {
