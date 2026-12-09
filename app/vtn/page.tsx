@@ -5,6 +5,7 @@ import { VTNNativeRewriteSection } from "@/components/vtn/vtn-native-rewrite-sec
 import { VTNSystemOrchestrationSection } from "@/components/vtn/vtn-system-orchestration-section"
 import { VTN3InfrastructureSection } from "@/components/vtn/v3/VTN3InfrastructureSection"
 import { VTN3ProductStudioSection } from "@/components/vtn/v3/VTN3ProductStudioSection"
+import { VTN3DeepSystemsSection } from "@/components/vtn/v3/VTN3DeepSystemsSection"
 
 
 
@@ -23,6 +24,7 @@ export default function VTNPage() {
       <VTNSystemOrchestrationSection />
       <VTN3InfrastructureSection />
       <VTN3ProductStudioSection />
+      <VTN3DeepSystemsSection />
       <FooterSection/>
     </main>
   )
