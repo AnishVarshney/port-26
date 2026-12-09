@@ -33,6 +33,10 @@ const COPY: Record<VTN3SubScreen | "notes" | "journal" | "novels", { title: stri
     title: "Share",
     body: "Public link versus private email will preview here.",
   },
+  sharedNote: {
+    title: "Shared note",
+    body: "The recipient preview opens from the share sheet.",
+  },
 }
 
 export function VTN3PlaceholderScreen({

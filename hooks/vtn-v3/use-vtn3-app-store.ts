@@ -3,9 +3,10 @@
 import { useCallback, useMemo, useState } from "react"
 import type { VTN3ThemeMode } from "@/lib/vtn-v3-theme"
 import { formatDateKey, useVTN3Journal } from "@/hooks/vtn-v3/use-vtn3-journal"
+import { useVTN3ShareFlow } from "@/hooks/vtn-v3/use-vtn3-share-flow"
 
 export type VTN3DockTab = "home" | "notes" | "journal" | "novels"
-export type VTN3SubScreen = "settings" | "profile" | "editor" | "sharePreview"
+export type VTN3SubScreen = "settings" | "profile" | "editor" | "sharePreview" | "sharedNote"
 export type VTN3HomeSegment = "recent" | "pinned"
 export type VTN3NotesSegment = "notes" | "collections"
 export type VTN3SortBy = "dateEdited" | "name"
@@ -165,6 +166,16 @@ export function useVTN3AppStore() {
   const [keyboardGlyphs, setKeyboardGlyphs] = useState<VTN3KeyboardGlyphs>("numbers")
   const [activeShareNoteId, setActiveShareNoteId] = useState<string | null>(null)
   const journal = useVTN3Journal(notes)
+  const share = useVTN3ShareFlow()
+  const [selectedAiModel, setSelectedAiModel] = useState("GPT-4o")
+  const [speechLanguage, setSpeechLanguage] = useState("English")
+  const [appLanguage] = useState("English")
+  const [notificationsEnabled, setNotificationsEnabled] = useState(true)
+  const [userProfile, setUserProfile] = useState({
+    name: "Andrew",
+    email: "andrewwilliams@gmail.com",
+    isSignedIn: true,
+  })
 
   const recentNotes = useMemo(() => sortByUpdated(notes), [notes])
   const pinnedNotes = useMemo(() => recentNotes.filter((note) => note.isPinned), [recentNotes])
@@ -273,6 +284,28 @@ export function useVTN3AppStore() {
     },
     [pushScreen],
   )
+
+  const openSharedPreview = useCallback(() => {
+    pushScreen("sharedNote")
+  }, [pushScreen])
+
+  const openSettings = useCallback(() => {
+    setDirection(1)
+    setTab("home")
+    setStack(["settings"])
+  }, [])
+
+  const updateDisplayName = useCallback((name: string) => {
+    setUserProfile((current) => ({ ...current, name }))
+  }, [])
+
+  const signOut = useCallback(() => {
+    setUserProfile((current) => ({ ...current, isSignedIn: false }))
+  }, [])
+
+  const signIn = useCallback(() => {
+    setUserProfile({ name: "Andrew", email: "andrewwilliams@gmail.com", isSignedIn: true })
+  }, [])
 
   const openCollection = useCallback((collectionId: string) => {
     setSelectedCollectionId(collectionId)
@@ -401,7 +434,20 @@ export function useVTN3AppStore() {
     activeShareNoteId,
     selectedNoteId,
     selectedNote,
-    displayName: "Andrew",
+    displayName: userProfile.isSignedIn ? userProfile.name : "Guest User",
+    selectedAiModel,
+    setSelectedAiModel,
+    speechLanguage,
+    setSpeechLanguage,
+    appLanguage,
+    notificationsEnabled,
+    setNotificationsEnabled,
+    userProfile,
+    updateDisplayName,
+    signOut,
+    signIn,
+    openSharedPreview,
+    openSettings,
     togglePinNote,
     renameNote,
     assignNoteToCollection,
@@ -413,6 +459,7 @@ export function useVTN3AppStore() {
     pushScreen,
     popScreen,
     ...journal,
+    ...share,
   }
 }
 

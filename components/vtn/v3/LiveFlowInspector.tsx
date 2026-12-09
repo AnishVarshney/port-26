@@ -18,7 +18,7 @@ const STEPS = [
   {
     id: "share",
     index: "03",
-    title: "Public/Private Share",
+    title: "Public & Private Share",
     note: "A note can leave as a public link or a private email. The share sheet is wired into the stack so the next pass can drop in without a new store.",
   },
   {
@@ -54,13 +54,13 @@ export function LiveFlowInspector({ store }: { store: VTN3AppStore }) {
           const on = index === active
           return (
             <li key={step.id} className="border-t border-white/[0.07] py-4" aria-current={on ? "step" : undefined}>
-              <div className="flex items-baseline gap-3">
+              <button type="button" onClick={() => jumpTo(store, step.id)} className="flex w-full items-baseline gap-3 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF2D55]">
                 <span className={`font-mono text-[11px] ${on ? "text-[#FF2D55]" : "text-white/30"}`}>{step.index}</span>
                 <span className={`text-sm ${on ? "text-white" : "text-white/55"}`}>{step.title}</span>
-              </div>
+              </button>
               {on && (
                 <p className="mt-2 pl-8 text-sm leading-relaxed text-white/60">
-                  {step.id === "notes" ? notesReadout(store) : step.id === "journal" ? journalReadout(store) : step.note}
+                  {readout(store, step.id, step.note)}
                 </p>
               )}
             </li>
@@ -110,10 +110,38 @@ function journalReadout(store: VTN3AppStore) {
   ].join(" ")
 }
 
+function readout(store: VTN3AppStore, id: string, fallback: string) {
+  if (id === "notes") return notesReadout(store)
+  if (id === "journal") return journalReadout(store)
+  if (id === "share") return shareReadout(store)
+  if (id === "settings") return settingsReadout(store)
+  return fallback
+}
+
+function shareReadout(store: VTN3AppStore) {
+  const noteId = store.activeShareNoteId
+  if (!noteId) return "Share is a per-note ACL. Public links are open. Private links require an invited email, and a revoked link stops every viewer."
+  const config = store.configFor(noteId)
+  const access = store.evaluateNoteAccess(noteId, store.viewerRole)
+  return `This note is ${config.shareMode}. The link is ${config.isLinkActive ? "active" : "revoked"} at ${config.publicSlug}. The simulated ${store.viewerRole} viewer is ${access.allowed ? "allowed" : "blocked"} (${access.reason}).`
+}
+
+function settingsReadout(store: VTN3AppStore) {
+  return `Theme is ${store.themeMode} and the account is ${store.isPremium ? "premium" : "free"}. The same fields drive the hardware bar. Model ${store.selectedAiModel}, speech ${store.speechLanguage}, notifications ${store.notificationsEnabled ? "on" : "off"}. ${store.userProfile.isSignedIn ? store.userProfile.name : "Guest"} is the profile name Home already reads.`
+}
+
+function jumpTo(store: VTN3AppStore, id: string) {
+  if (id === "home") store.navigateTab("home")
+  if (id === "notes") store.navigateTab("notes")
+  if (id === "journal") store.navigateTab("journal")
+  if (id === "share") store.openShareForNote(store.selectedNoteId ?? store.notes[0]?.id ?? "")
+  if (id === "settings") store.openSettings()
+}
+
 function stepFor(store: VTN3AppStore) {
   const screen = store.topScreen
   if (screen === "settings" || screen === "profile") return 4
-  if (screen === "sharePreview") return 2
+  if (screen === "sharePreview" || screen === "sharedNote") return 2
   if (screen === "editor" || store.tab === "notes") return 1
   if (store.tab === "journal") return 3
   return 0
