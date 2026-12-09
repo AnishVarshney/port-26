@@ -222,13 +222,21 @@ export function WorkSection() {
               Native to native Swift, improving performance by 60%.
             </p>
 
-            <Link
-              href="/vtn"
-              className="inline-flex items-center gap-2 px-4 py-2 mb-6 rounded-lg bg-[#3B82F6]/10 border border-[#3B82F6]/30 text-[#3B82F6] font-mono text-sm hover:bg-[#3B82F6]/20 transition-all duration-300 group"
-            >
-              <span>View Full Case Study</span>
-              <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </Link>
+            <div className="mb-6 flex flex-wrap items-center gap-3">
+              <Link
+                href="/vtn"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#3B82F6]/10 border border-[#3B82F6]/30 text-[#3B82F6] font-mono text-sm hover:bg-[#3B82F6]/20 transition-all duration-300 group"
+              >
+                <span>View Full Case Study</span>
+                <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </Link>
+              <Link
+                href="/vtn#audio-studio"
+                className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-3 py-2 font-mono text-xs text-white/60 transition-colors hover:border-[#FF2D55]/50 hover:text-white"
+              >
+                v3.0 & Audio Studio →
+              </Link>
+            </div>
 
             {/* The Shift Toggle */}
             <div className="mb-8">

@@ -5,31 +5,14 @@ import { motion, AnimatePresence } from "framer-motion"
 import { ArrowLeft, Clock, Mic, Brain, Zap, Watch } from "lucide-react"
 import Link from "next/link"
 import { VTNPhoneFrame } from "./vtn-phone-frame"
+import { scrollToChapter, useVTNRevisionSelection, type VTNRevisionStatus } from "@/hooks/vtn-v3/use-vtn-chapter-spy"
 
-// Revision history data
-const revisions = [
-  {
-    version: "v1.0",
-    label: "Hybrid",
-    status: "deprecated",
-    tech: "React Native",
-    date: "Jan 2024",
-  },
-  {
-    version: "v2.0",
-    label: "Native",
-    status: "stable",
-    tech: "Swift + UIKit",
-    date: "Jun 2024",
-  },
-  {
-    version: "v2.5",
-    label: "Ecosystem",
-    status: "current",
-    tech: "iOS + WatchOS",
-    date: "Dec 2024",
-  },
-]
+function revisionStatusClass(status: VTNRevisionStatus) {
+  if (status === "latest") return "bg-[#FF2D55]/15 text-[#FF2D55]"
+  if (status === "current") return "bg-green-500/20 text-green-400"
+  if (status === "stable") return "bg-blue-500/20 text-blue-400"
+  return "bg-white/10 text-white/40"
+}
 
 // Exploded view layers
 const uiLayers = [
@@ -47,7 +30,7 @@ const uiLayers = [
 
 export function VTNHeroSection() {
   const [scanComplete, setScanComplete] = useState(false)
-  const [selectedRevision, setSelectedRevision] = useState(1)
+  const { revisions, selectedRevision, setSelectedRevision } = useVTNRevisionSelection()
   const [hoveredLayer, setHoveredLayer] = useState<string | null>(null)
   const [logIndex, setLogIndex] = useState(0)
 
@@ -153,47 +136,67 @@ export function VTNHeroSection() {
             <div className="space-y-4">
               <h3 className="font-mono text-xs text-white/40 uppercase tracking-wider">Revision History</h3>
               <div className="space-y-2">
-                {revisions.map((rev, index) => (
-                  <motion.button
-                    key={rev.version}
-                    onClick={() => setSelectedRevision(index)}
-                    className={`w-full text-left p-4 rounded-xl border transition-all duration-300 ${
-                      selectedRevision === index
-                        ? "bg-[#007AFF]/10 border-[#007AFF]/50"
-                        : "bg-white/5 border-white/10 hover:border-white/20"
-                    }`}
-                    whileHover={{ x: 4 }}
+                {revisions.map((rev, index) => {
+                  const selected = selectedRevision === index
+                  const latest = rev.status === "latest"
+                  return (
+                    <motion.button
+                      key={rev.version}
+                      onClick={() => setSelectedRevision(index)}
+                      className={`w-full text-left p-4 rounded-xl border transition-all duration-300 ${
+                        selected
+                          ? latest
+                            ? "bg-[#FF2D55]/10 border-[#FF2D55]/45"
+                            : "bg-[#007AFF]/10 border-[#007AFF]/50"
+                          : "bg-white/5 border-white/10 hover:border-white/20"
+                      }`}
+                      style={selected && latest ? { boxShadow: "0 0 0 1px rgba(0,122,255,0.45), 0 0 28px rgba(255,45,85,0.22)" } : undefined}
+                      whileHover={{ x: 4 }}
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div className="flex min-w-0 flex-wrap items-center gap-2">
+                          <span
+                            className={`font-mono text-sm font-bold ${
+                              selected ? (latest ? "text-[#FF2D55]" : "text-[#007AFF]") : "text-white/60"
+                            }`}
+                          >
+                            {rev.version}
+                          </span>
+                          <span className="text-white font-medium">{rev.label}</span>
+                          <span className={`px-2 py-0.5 rounded-full text-[10px] font-mono uppercase ${revisionStatusClass(rev.status)}`}>
+                            {rev.status}
+                          </span>
+                        </div>
+                        <div className="flex items-center gap-2 text-white/40">
+                          <Clock className="w-3 h-3" />
+                          <span className="font-mono text-xs">{rev.date}</span>
+                        </div>
+                      </div>
+                      <div className="mt-2 text-sm text-white/40">{rev.tech}</div>
+                    </motion.button>
+                  )
+                })}
+              </div>
+              <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-3">
+                <p className="mb-2 font-mono text-[10px] uppercase tracking-[0.16em] text-white/40">
+                  v3.0 Flagship · Fast-Track to 2026 Releases
+                </p>
+                <div className="flex flex-col gap-2 sm:flex-row">
+                  <button
+                    type="button"
+                    onClick={() => scrollToChapter("v3-studio")}
+                    className="flex-1 rounded-xl border border-[#007AFF]/40 bg-[#007AFF]/10 px-3 py-2.5 text-left font-mono text-xs text-[#7CB6FF] transition-colors hover:bg-[#007AFF]/20"
                   >
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-3">
-                        <span
-                          className={`font-mono text-sm font-bold ${
-                            selectedRevision === index ? "text-[#007AFF]" : "text-white/60"
-                          }`}
-                        >
-                          {rev.version}
-                        </span>
-                        <span className="text-white font-medium">{rev.label}</span>
-                        <span
-                          className={`px-2 py-0.5 rounded-full text-[10px] font-mono uppercase ${
-                            rev.status === "current"
-                              ? "bg-green-500/20 text-green-400"
-                              : rev.status === "stable"
-                                ? "bg-blue-500/20 text-blue-400"
-                                : "bg-white/10 text-white/40"
-                          }`}
-                        >
-                          {rev.status}
-                        </span>
-                      </div>
-                      <div className="flex items-center gap-2 text-white/40">
-                        <Clock className="w-3 h-3" />
-                        <span className="font-mono text-xs">{rev.date}</span>
-                      </div>
-                    </div>
-                    <div className="mt-2 text-sm text-white/40">{rev.tech}</div>
-                  </motion.button>
-                ))}
+                    Explore v3.0 Live App ↓
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => scrollToChapter("audio-studio")}
+                    className="flex-1 rounded-xl border border-[#FF2D55]/50 bg-[#FF2D55]/10 px-3 py-2.5 text-left font-mono text-xs text-[#FF2D55] transition-colors hover:bg-[#FF2D55]/18"
+                  >
+                    Jump to Audio Studio ↓
+                  </button>
+                </div>
               </div>
             </div>
 

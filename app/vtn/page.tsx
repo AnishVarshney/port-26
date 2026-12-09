@@ -6,6 +6,8 @@ import { VTNSystemOrchestrationSection } from "@/components/vtn/vtn-system-orche
 import { VTN3InfrastructureSection } from "@/components/vtn/v3/VTN3InfrastructureSection"
 import { VTN3ProductStudioSection } from "@/components/vtn/v3/VTN3ProductStudioSection"
 import { VTN3DeepSystemsSection } from "@/components/vtn/v3/VTN3DeepSystemsSection"
+import { VTNAudioStagePlaceholder } from "@/components/vtn/v3/VTNAudioStagePlaceholder"
+import { VTNChapterRail } from "@/components/vtn/v3/VTNChapterRail"
 
 
 
@@ -18,13 +20,29 @@ export const metadata = {
 export default function VTNPage() {
   return (
     <main className="min-h-screen bg-[#050505]">
+      <VTNChapterRail />
       <VTNHeroSection />
-      <VTNJourneySection />
-      <VTNNativeRewriteSection />
-      <VTNSystemOrchestrationSection />
-      <VTN3InfrastructureSection />
-      <VTN3ProductStudioSection />
-      <VTN3DeepSystemsSection />
+      <div id="phase-01" className="scroll-mt-24">
+        <VTNJourneySection />
+      </div>
+      <div id="phase-03" className="scroll-mt-24">
+        <VTNNativeRewriteSection />
+      </div>
+      <div id="phase-04" className="scroll-mt-24">
+        <VTNSystemOrchestrationSection />
+      </div>
+      <div id="vol-2" className="scroll-mt-24">
+        <VTN3InfrastructureSection />
+      </div>
+      <div id="v3-studio" className="scroll-mt-24">
+        <VTN3ProductStudioSection />
+      </div>
+      <div id="deep-systems" className="scroll-mt-24">
+        <VTN3DeepSystemsSection />
+      </div>
+      <div id="audio-studio" className="scroll-mt-24">
+        <VTNAudioStagePlaceholder />
+      </div>
       <FooterSection/>
     </main>
   )
