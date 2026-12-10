@@ -172,8 +172,8 @@ export function useVTN3AppStore() {
   const [appLanguage] = useState("English")
   const [notificationsEnabled, setNotificationsEnabled] = useState(true)
   const [userProfile, setUserProfile] = useState({
-    name: "Andrew",
-    email: "andrewwilliams@gmail.com",
+    name: "Anish",
+    email: "anishvarshney912@gmail.com",
     isSignedIn: true,
   })
 
@@ -304,7 +304,7 @@ export function useVTN3AppStore() {
   }, [])
 
   const signIn = useCallback(() => {
-    setUserProfile({ name: "Andrew", email: "andrewwilliams@gmail.com", isSignedIn: true })
+    setUserProfile({ name: "Anish", email: "anishvarshney912@gmail.com", isSignedIn: true })
   }, [])
 
   const openCollection = useCallback((collectionId: string) => {

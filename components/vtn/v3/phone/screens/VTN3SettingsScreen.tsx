@@ -188,7 +188,7 @@ export function VTN3SettingsScreen({ palette, store }: { palette: VTN3Palette; s
                 Delete account?
               </h3>
               <p className="mt-2 text-[14px]" style={{ color: palette.secondaryText }}>
-                This signs Andrew out of the sandbox. Notes stay on the device.
+                This signs Anish out of the sandbox. Notes stay on the device.
               </p>
               <div className="mt-4 flex gap-2">
                 <button type="button" className="h-11 flex-1 rounded-full text-[14px]" style={{ background: palette.controlBackground, color: palette.primaryText }} onClick={() => setConfirmDelete(false)}>

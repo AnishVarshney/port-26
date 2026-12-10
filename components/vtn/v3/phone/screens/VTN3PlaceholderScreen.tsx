@@ -23,7 +23,7 @@ const COPY: Record<VTN3SubScreen | "notes" | "journal" | "novels", { title: stri
   },
   profile: {
     title: "Profile",
-    body: "Andrew’s account screen shares this stack with Settings. It arrives in the same pass.",
+    body: "Anish's account screen shares this stack with Settings. It arrives in the same pass.",
   },
   editor: {
     title: "Editor",
