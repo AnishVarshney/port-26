@@ -3,8 +3,9 @@
 import { BookOpen } from "lucide-react"
 import type { VTN3Palette } from "@/lib/vtn-v3-theme"
 import type { VTN3AppStore } from "@/hooks/vtn-v3/use-vtn3-app-store"
+import { scrollToChapter } from "@/hooks/vtn-v3/use-vtn-chapter-spy"
 
-export function VTN3NovelsPreviewScreen({ palette, store }: { palette: VTN3Palette; store: VTN3AppStore }) {
+export function VTN3NovelsPreviewScreen({ palette }: { palette: VTN3Palette; store: VTN3AppStore }) {
   return (
     <div className="flex h-full flex-col justify-center px-6 pb-28">
       <article className="px-5 py-6" style={{ background: palette.secondaryBackground, borderRadius: 24, boxShadow: palette.cardShadow }}>
@@ -20,11 +21,11 @@ export function VTN3NovelsPreviewScreen({ palette, store }: { palette: VTN3Palet
         </p>
         <button
           type="button"
-          onClick={() => store.navigateTab("home")}
+          onClick={() => scrollToChapter("novels-ecosystem")}
           className="mt-5 h-11 rounded-full px-5 text-[14px] font-semibold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
           style={{ background: "#FF0D4A" }}
         >
-          Return home
+          Explore Novels Ecosystem
         </button>
       </article>
     </div>

@@ -6,6 +6,7 @@ import { VTNSystemOrchestrationSection } from "@/components/vtn/vtn-system-orche
 import { VTN3InfrastructureSection } from "@/components/vtn/v3/VTN3InfrastructureSection"
 import { VTN3ProductStudioSection } from "@/components/vtn/v3/VTN3ProductStudioSection"
 import { VTN3DeepSystemsSection } from "@/components/vtn/v3/VTN3DeepSystemsSection"
+import { VTN3NovelsSection } from "@/components/vtn/v3/novels/VTN3NovelsSection"
 import { VTN3AudioStudioSection } from "@/components/vtn/v3/VTN3AudioStudioSection"
 import { VTNChapterRail } from "@/components/vtn/v3/VTNChapterRail"
 
@@ -40,6 +41,7 @@ export default function VTNPage() {
       <div id="deep-systems" className="scroll-mt-24">
         <VTN3DeepSystemsSection />
       </div>
+      <VTN3NovelsSection />
       <VTN3AudioStudioSection />
       <FooterSection/>
     </main>

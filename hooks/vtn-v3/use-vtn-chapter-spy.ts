@@ -38,13 +38,14 @@ export const VTN_CHAPTERS: readonly VTNChapter[] = [
   { id: "vol-2", index: 4, volume: 2, label: "04. Backend & Zero-Trust", shortLabel: "Backend & Zero-Trust" },
   { id: "v3-studio", index: 5, volume: 2, label: "05. v3.0 Live App Sandbox", shortLabel: "v3.0 Live App" },
   { id: "deep-systems", index: 6, volume: 2, label: "06. Custom Keyboard & Share ACL", shortLabel: "Keyboard & Share ACL" },
-  { id: "audio-studio", index: 7, volume: 3, label: "07. Multi-Voice Audio Engine", shortLabel: "Multi-Voice Audio" },
+  { id: "novels-ecosystem", index: 7, volume: 3, label: "07. READS: Novel Ecosystem", shortLabel: "READS Novels" },
+  { id: "audio-studio", index: 8, volume: 3, label: "08. Multi-Voice Audio Engine", shortLabel: "Multi-Voice Audio" },
 ]
 
 export const VTN_VOLUMES: readonly VTNVolume[] = [
   { id: 1, tab: "Vol I: 0→1", name: "0→1 Foundation", firstChapterId: "phase-01", isNew: false },
   { id: 2, tab: "Vol II: v3.0 Platform", name: "v3.0 Platform", firstChapterId: "vol-2", isNew: true },
-  { id: 3, tab: "Vol III: Audio Studio", name: "Audio Studio", firstChapterId: "audio-studio", isNew: true },
+  { id: 3, tab: "Vol III: READS", name: "READS & Audio", firstChapterId: "novels-ecosystem", isNew: true },
 ]
 
 export const VTN_REVISIONS: readonly VTNRevision[] = [
@@ -79,12 +80,16 @@ export function scrollToChapter(id: string) {
   }
 }
 
-function readLightStage() {
-  const audio = document.getElementById("audio-studio")
-  if (!audio) return false
-  const rect = audio.getBoundingClientRect()
+function stageCoversProbe(id: string) {
+  const node = document.getElementById(id)
+  if (!node) return false
+  const rect = node.getBoundingClientRect()
   const probe = window.innerWidth >= 1024 ? 48 : window.innerHeight - 48
   return rect.top < probe && rect.bottom > probe
+}
+
+function readLightStage() {
+  return stageCoversProbe("novels-ecosystem") || stageCoversProbe("audio-studio")
 }
 
 export function useVTNChapterSpy() {

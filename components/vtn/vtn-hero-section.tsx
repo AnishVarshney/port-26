@@ -181,18 +181,25 @@ export function VTNHeroSection() {
                 <p className="mb-2 font-mono text-[10px] uppercase tracking-[0.16em] text-white/40">
                   v3.0 Flagship · Fast-Track to 2026 Releases
                 </p>
-                <div className="flex flex-col gap-2 sm:flex-row">
+                <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
                   <button
                     type="button"
                     onClick={() => scrollToChapter("v3-studio")}
-                    className="flex-1 rounded-xl border border-[#007AFF]/40 bg-[#007AFF]/10 px-3 py-2.5 text-left font-mono text-xs text-[#7CB6FF] transition-colors hover:bg-[#007AFF]/20"
+                    className="min-w-0 flex-1 rounded-xl border border-[#007AFF]/40 bg-[#007AFF]/10 px-3 py-2.5 text-left font-mono text-xs text-[#7CB6FF] transition-colors hover:bg-[#007AFF]/20"
                   >
                     Explore v3.0 Live App ↓
                   </button>
                   <button
                     type="button"
+                    onClick={() => scrollToChapter("novels-ecosystem")}
+                    className="min-w-0 flex-1 rounded-xl border border-[#FF0D4A]/50 bg-[#FF0D4A]/10 px-3 py-2.5 text-left font-mono text-xs text-[#FF0D4A] transition-colors hover:bg-[#FF0D4A]/20"
+                  >
+                    Jump to READS ↓
+                  </button>
+                  <button
+                    type="button"
                     onClick={() => scrollToChapter("audio-studio")}
-                    className="flex-1 rounded-xl border border-[#FF2D55]/50 bg-[#FF2D55]/10 px-3 py-2.5 text-left font-mono text-xs text-[#FF2D55] transition-colors hover:bg-[#FF2D55]/18"
+                    className="min-w-0 flex-1 rounded-xl border border-[#FF2D55]/50 bg-[#FF2D55]/10 px-3 py-2.5 text-left font-mono text-xs text-[#FF2D55] transition-colors hover:bg-[#FF2D55]/18"
                   >
                     Jump to Audio Studio ↓
                   </button>
