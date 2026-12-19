@@ -27,7 +27,7 @@ export function VTN3AudioStudioSection() {
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#FF2D55] opacity-70" />
               <span className="relative h-2 w-2 rounded-full bg-[#FF2D55]" />
             </span>
-            VOLUME_III // PHASE_08 · MULTI-VOICE_AUDIO_STUDIO
+            VOLUME_III // PHASE_09 · MULTI-VOICE_AUDIO_STUDIO
           </p>
           <h2 id="vtn-audio-studio-heading" className="mt-6 max-w-4xl text-4xl font-medium tracking-tight sm:text-6xl">
             Turning static notes into a multi-voice, paragraph-level audio studio.

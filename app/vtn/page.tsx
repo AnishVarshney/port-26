@@ -1,3 +1,4 @@
+import type { Metadata } from "next"
 import { FooterSection } from "@/components/footer-section"
 import { VTNHeroSection } from "@/components/vtn/vtn-hero-section"
 import { VTNJourneySection } from "@/components/vtn/vtn-journey-section"
@@ -12,10 +13,16 @@ import { VTNChapterRail } from "@/components/vtn/v3/VTNChapterRail"
 
 
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "VoiceToNotes | Anish Varshney",
   description:
-    "Deep dive into the VoiceToNotes project - From React Native MVP to native iOS/WatchOS ecosystem serving 18,000+ users.",
+    "VoiceToNotes, from a React Native MVP to a native iOS and WatchOS app for 18,000+ people. The case study covers the v3.0 platform hardening, the live product sandbox, the READS novel ecosystem, and the multi-voice audio studio.",
+  openGraph: {
+    title: "VoiceToNotes | Anish Varshney",
+    description:
+      "Native rewrite, v3.0 hardening, a live product sandbox, the READS novel ecosystem, and a multi-voice audio studio.",
+    type: "article",
+  },
 }
 
 export default function VTNPage() {

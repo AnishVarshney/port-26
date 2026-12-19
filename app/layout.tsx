@@ -20,9 +20,6 @@ export const metadata: Metadata = {
   description:
     "Portfolio of Anish Varshney - Software Developer and Team Lead at Web3task. Building scalable applications with Swift, TypeScript, and Node.js.",
   generator: "v0.app",
-  icons: {
-    icon: "/favicon.ico",
-  },
 }
 
 export default function RootLayout({

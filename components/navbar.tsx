@@ -11,7 +11,6 @@ const navLinks = [
   { name: "Work", href: "#work" },
   { name: "Leadership", href: "#leadership" },
   { name: "Stack", href: "#stack" },
-  { name: "Archive", href: "#archive" },
 ]
 
 export function Navbar() {

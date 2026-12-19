@@ -39,7 +39,7 @@ export const VTN_CHAPTERS: readonly VTNChapter[] = [
   { id: "v3-studio", index: 5, volume: 2, label: "05. v3.0 Live App Sandbox", shortLabel: "v3.0 Live App" },
   { id: "deep-systems", index: 6, volume: 2, label: "06. Custom Keyboard & Share ACL", shortLabel: "Keyboard & Share ACL" },
   { id: "novels-ecosystem", index: 7, volume: 3, label: "07. READS: Novel Ecosystem", shortLabel: "READS Novels" },
-  { id: "audio-studio", index: 8, volume: 3, label: "08. Multi-Voice Audio Engine", shortLabel: "Multi-Voice Audio" },
+  { id: "audio-studio", index: 8, volume: 3, label: "08. Phase 09 · Multi-Voice Audio", shortLabel: "Phase 09 Audio" },
 ]
 
 export const VTN_VOLUMES: readonly VTNVolume[] = [
